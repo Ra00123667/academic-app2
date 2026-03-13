@@ -1,0 +1,26 @@
+.login-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  max-width: 450px;
+  margin: 0 auto;
+
+  .logo-container {
+    text-align: center;
+    margin-bottom: 2rem;
+
+    h2 {
+      font-weight: 800;
+      color: var(--ion-color-primary);
+      margin-bottom: 0px;
+    }
+    p { color: var(--ion-color-medium); }
+  }
+
+  .error-msg {
+    color: var(--ion-color-danger);
+    font-size: 0.8rem;
+    padding: 5px 15px;
+  }
+}

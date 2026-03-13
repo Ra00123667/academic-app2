@@ -1,0 +1,32 @@
+<ion-content class="ion-padding" color="light">
+  <div class="login-container">
+    <div class="logo-container">
+      <h2>App Académica</h2>
+      <p>Bienvenido, inicia sesión para continuar</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+      <ion-card mode="ios">
+        <ion-card-content>
+          <ion-item lines="full">
+            <ion-input label="Correo Electrónico" labelPlacement="floating" type="email" formControlName="email"></ion-input>
+          </ion-item>
+          <div class="error-msg" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+            * Ingrese un correo electrónico válido.
+          </div>
+
+          <ion-item lines="full">
+            <ion-input label="Contraseña" labelPlacement="floating" type="password" formControlName="password"></ion-input>
+          </ion-item>
+          <div class="error-msg" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+            * La contraseña requiere mínimo 6 caracteres.
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-button expand="block" shape="round" type="submit" [disabled]="loginForm.invalid" class="ion-margin-top">
+        Ingresar
+      </ion-button>
+    </form>
+  </div>
+</ion-content>
